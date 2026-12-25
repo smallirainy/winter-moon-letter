@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#271710" />
+    <meta name="referrer" content="no-referrer" />
+    <title>冬夜来信 · Christmas Eve</title>
+    <link rel="icon" type="image/svg+xml" href="./star.svg" />
+    <script type="module" crossorigin src="./assets/index-DSl0IWoT.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DC3aEi-x.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CifU70n6.css">
+  </head>
+  <body>
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+      <defs>
+        <path id="branch" d="M24 3v21M18.5 7.5 24 13l5.5-5.5M20 15l4 4 4-4" />
+        <symbol id="snow" viewBox="0 0 48 48">
+          <use href="#branch" />
+          <use href="#branch" transform="rotate(60 24 24)" />
+          <use href="#branch" transform="rotate(120 24 24)" />
+          <use href="#branch" transform="rotate(180 24 24)" />
+          <use href="#branch" transform="rotate(240 24 24)" />
+          <use href="#branch" transform="rotate(300 24 24)" />
+          <path d="m24 13 9.5 5.5v11L24 35l-9.5-5.5v-11Z" />
+        </symbol>
+        <symbol id="box" viewBox="0 0 24 24">
+          <path
+            d="M3.5 12v9h17v-9M2 8h20v4H2ZM12 8v13M12 8C10 0 3 1 5.3 5.6 6.2 7.6 9 8 12 8Zm0 0c2-8 9-7 6.7-2.4C17.8 7.6 15 8 12 8Z"
+          />
+        </symbol>
+        <symbol id="mouse" viewBox="0 0 24 24">
+          <rect x="5.5" y="1.5" width="13" height="21" rx="6.5" />
+          <path d="M12 6v4" />
+        </symbol>
+        <symbol id="returnIcon" viewBox="0 0 24 24">
+          <path d="M3.5 10a8.6 8.6 0 1 1 1.7 7.7M3.5 4.5V10h5.6" />
+          <path d="m10 14 2-2 2 2" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
+        </symbol>
+        <symbol id="collapse" viewBox="0 0 24 24">
+          <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" />
+        </symbol>
+        <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+        <symbol id="mail" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="16" rx="2.5" />
+          <path d="m3 6 9 7 9-7" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="app">
+      <canvas id="world" aria-label="可探索的圣诞小屋" tabindex="0"></canvas>
+      <div id="vignette"></div>
+      <div id="hud" hidden>
+        <header>
+          <div class="brand">
+            <svg><use href="#snow" /></svg>
+            <div>冬夜来信<small>CHRISTMAS EVE</small></div>
+          </div>
+          <button id="create" class="pill">
+            <svg><use href="#box" /></svg>制作礼物
+          </button>
+        </header>
+        <button class="spot" id="window" aria-label="走到窗前看月亮" title="走到窗前看月亮"><i></i></button>
+        <button class="spot" id="fire" aria-label="走近壁炉" title="走近壁炉"><i></i></button>
+        <button id="gift" class="pill">
+          <svg><use href="#box" /></svg><span>走近礼物</span>
+        </button>
+        <div id="hints">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>　移动</div>
+          <b></b>
+          <div>
+            <svg><use href="#mouse" /></svg>拖动视角
+          </div>
+        </div>
+        <div id="joystick" aria-label="拖动摇杆移动"><i></i></div>
+        <footer>
+          <button class="round" id="reset" aria-label="回到门口" title="回到门口">
+            <svg><use href="#returnIcon" /></svg>
+          </button>
+          <button class="round" id="full" aria-label="切换全屏" title="切换全屏">
+            <svg><use href="#expand" /></svg>
+          </button>
+        </footer>
+      </div>
+      <button id="skip" class="pill" hidden>跳过动画</button>
+      <div id="notice" hidden role="status"></div>
+      <div id="loader" role="status">
+        <svg><use href="#snow" /></svg><span>正在点亮小屋</span
+        ><progress value="4" max="100"></progress>
+      </div>
+    </main>
+    <dialog id="letter" aria-labelledby="recipient">
+      <button class="close" autofocus id="closeLetter" aria-label="收起信件">
+        <svg><use href="#cross" /></svg>
+      </button>
+      <div class="seal">
+        <svg><use href="#snow" /></svg>
+      </div>
+      <strong>MERRY CHRISTMAS</strong>
+      <h2>亲爱的<span id="recipient"></span>，</h2>
+      <p id="message"></p>
+      <p id="signature"></p>
+      <button id="endLetter" hidden>收起信件</button>
+    </dialog>
+    <dialog id="composer" aria-labelledby="formTitle">
+      <button id="closeCompose" class="close" type="button" aria-label="返回小屋">
+        <svg><use href="#cross" /></svg>
+      </button>
+      <div class="caption">
+        <svg><use href="#snow" /></svg>CHRISTMAS POST
+      </div>
+      <h1 id="formTitle">制作礼物</h1>
+      <form id="draft" novalidate>
+        <div class="pair">
+          <label
+            >收件人 <small id="toCount">0 / 20</small
+            ><input
+              id="to"
+              name="to"
+              placeholder="朋友的昵称"
+              required
+              autocomplete="off"
+              aria-describedby="toCount"
+          /></label>
+          <label
+            >署名 <small id="fromCount">0 / 20</small
+            ><input
+              id="from"
+              name="from"
+              placeholder="你的名字"
+              required
+              autocomplete="off"
+              aria-describedby="fromCount"
+          /></label>
+        </div>
+        <label
+          >私人祝福 <small id="textCount">0 / 500</small
+          ><textarea
+            id="text"
+            name="text"
+            rows="5"
+            placeholder="把想对朋友说的话，写进这封信里…"
+            required
+            aria-describedby="textCount"
+          ></textarea>
+        </label>
+        <fieldset>
+          <legend>礼盒包装</legend>
+          <div class="colors">
+            <label
+              ><input type="radio" name="color" value="claret" checked /><i
+                style="--paper: #a8333b"
+              ></i
+              >酒红</label
+            >
+            <label
+              ><input type="radio" name="color" value="pine" /><i style="--paper: #29654b"></i
+              >松绿</label
+            >
+            <label
+              ><input type="radio" name="color" value="blue" /><i style="--paper: #365b87"></i
+              >夜蓝</label
+            >
+            <label
+              ><input type="radio" name="color" value="honey" /><i style="--paper: #d18b43"></i
+              >暖金</label
+            >
+          </div>
+        </fieldset>
+        <p id="warning" role="alert" hidden></p>
+        <p class="privacy">
+          链接中的文字未加密，持有完整链接的人都能阅读，无法限定收件人。静态版暂不支持照片分享。
+        </p>
+        <button class="primary" id="save" type="submit">
+          <svg><use href="#mail" /></svg>生成礼物链接
+        </button>
+      </form>
+      <section id="ready" hidden>
+        <p id="sendNote">请把完整链接发给朋友。打开后，礼物就在树下。</p>
+        <label>礼物链接<textarea id="url" rows="3" readonly spellcheck="false"></textarea></label>
+        <p class="privacy">链接未加密，任何获得完整链接的人都能查看内容。</p>
+        <p id="localNote" hidden>
+          当前是本机地址，朋友的设备无法直接访问。请在双方都能访问的站点上生成链接，或保留 #gift=
+          及其后全部内容并更换站点地址。
+        </p>
+        <p id="status" role="status"></p>
+        <button id="copy" class="primary">复制链接</button>
+        <button id="edit" class="textButton">继续编辑</button>
+      </section>
+    </dialog>
+  </body>
+</html>
